@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hardcut"
+version = "1.0.0"
+description = "Remove hard-coded time ranges from local videos using FFmpeg"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    {name = "User", email = "user@example.com"}
+]
+dependencies = [
+    "ffmpeg-python>=0.2.0"
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0.0"
+]
+
+[project.scripts]
+hardcut = "hardcut.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
